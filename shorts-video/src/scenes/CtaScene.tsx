@@ -8,7 +8,21 @@ import {
 } from "remotion";
 import { fontFamily } from "../fonts";
 
-export const CtaScene: React.FC = () => {
+export type CtaSceneProps = {
+  title?: string;
+  highlight?: string;
+  line1?: string;
+  line2?: string;
+  button?: string;
+};
+
+export const CtaScene: React.FC<CtaSceneProps> = ({
+  title = "ສົງໄສ?",
+  highlight = "ຢ່າກົດ!",
+  line1 = "ໂທຫາອົງກອນໂດຍກົງ",
+  line2 = "ຫຼື ລາຍງານໃຫ້ຝ່າຍ IT",
+  button = "👉 Subscribe ຮູ້ທັນໄພໄຊເບີ",
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -52,7 +66,7 @@ export const CtaScene: React.FC = () => {
           }),
         }}
       >
-        ສົງໄສ? <span style={{ color: "#ff4d5e" }}>ຢ່າກົດ!</span>
+        {title} <span style={{ color: "#ff4d5e" }}>{highlight}</span>
       </Interactive.Div>
       <Interactive.Div
         name="CTA subtitle"
@@ -69,9 +83,9 @@ export const CtaScene: React.FC = () => {
           }),
         }}
       >
-        ໂທຫາອົງກອນໂດຍກົງ
+        {line1}
         <br />
-        ຫຼື ລາຍງານໃຫ້ຝ່າຍ IT
+        {line2}
       </Interactive.Div>
       <Interactive.Div
         name="Follow button"
@@ -95,7 +109,7 @@ export const CtaScene: React.FC = () => {
           }),
         }}
       >
-        👉 Subscribe ຮູ້ທັນໄພໄຊເບີ
+        {button}
       </Interactive.Div>
     </AbsoluteFill>
   );
